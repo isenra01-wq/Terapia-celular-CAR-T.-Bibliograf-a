@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bibliografía — Terapia Celular CAR-T</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d2545;
+      --navy-mid: #163a6b;
+      --navy-light: #1e4d8c;
+      --accent: #2563b0;
+      --accent-pale: #dbeafe;
+      --white: #ffffff;
+      --off-white: #f7f9fc;
+      --text: #1a2a40;
+      --muted: #5a7394;
+      --border: #c8d9ee;
+      --line: #e2ecf8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 0%, rgba(37,99,176,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .header-label {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #93bef4;
+      border: 1px solid rgba(147,190,244,0.4);
+      padding: 0.28rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    header h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    header h1 span { color: #93bef4; font-style: italic; }
+    header p {
+      color: #7aabde;
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-top: 0.6rem;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--navy-mid);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    nav a {
+      display: block;
+      padding: 0.85rem 1.3rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #93bef4;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover { color: #fff; border-bottom-color: #93bef4; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── SECTION BLOCK ── */
+    .section-block {
+      margin-bottom: 2.8rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .section-block:nth-child(1) { animation-delay: 0.05s; }
+    .section-block:nth-child(2) { animation-delay: 0.1s; }
+    .section-block:nth-child(3) { animation-delay: 0.15s; }
+    .section-block:nth-child(4) { animation-delay: 0.2s; }
+    .section-block:nth-child(5) { animation-delay: 0.25s; }
+    .section-block:nth-child(6) { animation-delay: 0.3s; }
+    .section-block:nth-child(7) { animation-delay: 0.35s; }
+    .section-block:nth-child(8) { animation-delay: 0.4s; }
+    .section-block:nth-child(9) { animation-delay: 0.45s; }
+    .section-block:nth-child(10) { animation-delay: 0.5s; }
+    .section-block:nth-child(11) { animation-delay: 0.55s; }
+
+    /* ── SECTION HEADINGS ── */
+    .section-h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-h1 .icon {
+      width: 28px; height: 28px;
+      background: var(--navy);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-h1 .icon svg { fill: white; width: 15px; height: 15px; }
+
+    .section-h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 1.6rem 0 1rem;
+      padding-left: 0.8rem;
+      border-left: 3px solid var(--accent);
+    }
+    .subsection-h3 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.4rem 0 0.7rem;
+    }
+
+    /* ── REFERENCE CARD ── */
+    .ref-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .ref-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem 0.9rem 1.1rem;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0 0.7rem;
+      align-items: start;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .ref-card:hover {
+      box-shadow: 0 2px 14px rgba(13,37,69,0.1);
+      border-color: #9ab8df;
+    }
+    .ref-num {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--accent);
+      border-radius: 4px;
+      width: 1.7rem; height: 1.7rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .ref-body { font-size: 0.875rem; line-height: 1.65; color: var(--text); }
+    .ref-body .authors { font-weight: 500; }
+    .ref-body .journal { font-style: italic; color: var(--muted); }
+    .ref-body a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 0.82rem;
+    }
+    .ref-body a:hover { text-decoration: underline; }
+    .ref-body .doi {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── PILL TAG ── */
+    .pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.6rem;
+      border-radius: 2rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .pill-bcma { background: #dbeafe; color: #1e4d8c; }
+    .pill-cd19 { background: #e0f2fe; color: #0369a1; }
+    .pill-dual { background: #ede9fe; color: #4338ca; }
+
+    /* ── CARD GROUP (for sub-sections inside Resultados) ── */
+    .group-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+    .group-header {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 0.7rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .group-header h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0;
+    }
+    .group-header .badge {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.18);
+      color: #c8ddff;
+      padding: 0.18rem 0.6rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .group-body { padding: 0.8rem 1rem; }
+    .group-body .ref-list { gap: 0.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: white;
+    }
+    footer span { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-label">Trabajo Fin de Grado · Facultad de Farmacia · UCM</div>
+    <h1>Terapia Celular CAR-T<br><span>Limitaciones y estrategias futuras</span></h1>
+    <p>Bibliografía completa &mdash; 27 referencias &mdash; Iñigo Senra Ponte · 2026</p>
+  </div>
+</header>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#intro">Introducción</a>
+    <a href="#cart">· CAR-T</a>
+    <a href="#mm">· Mieloma Múltiple</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#bb2121">· BB2121</a>
+    <a href="#bb21217">· BB21217</a>
+    <a href="#lcar">· LCAR-B38M</a>
+    <a href="#pbcma">· P-BCMA-101</a>
+    <a href="#mcarh">· MCARH171</a>
+    <a href="#ctl019">· CTL019</a>
+    <a href="#dual">· Terapias Duales</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+
+  <!-- ── INTRODUCCIÓN ── -->
+  <section id="intro" class="section-block">
+    <h2 class="section-h1">
+      <span class="icon">
+        <svg viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+      </span>
+      Introducción
+    </h2>
+
+    <!-- CAR-T -->
+    <div id="cart">
+      <h3 class="section-h2">Terapia CAR-T</h3>
+      <div class="ref-list">
+
+        <div class="ref-card">
+          <div class="ref-num">1</div>
+          <div class="ref-body">
+            <span class="authors">Kröger N, Gribben J, Chabannon C, Yakoub-Agha I, Einsele H, editores.</span>
+            The EBMT/EHA CAR-T Cell Handbook [Internet]. Cham: Springer International Publishing; 2022 [citado 23 de marzo de 2026].
+            <br><a href="https://link.springer.com/10.1007/978-3-030-94353-0" target="_blank">https://link.springer.com/10.1007/978-3-030-94353-0</a>
+            <br><span class="doi">doi:10.1007/978-3-030-94353-0</span>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-num">2</div>
+          <div class="ref-body">
+            <span class="authors">Pascal Capdevila M, Navarro Velázquez S.</span>
+            ¿Qué es la terapia CART? Clínic Barcelona [Internet]. Barcelona: PortalClínic; 2023 [citado 30 de marzo de 2026].
+            <br><a href="https://www.clinicbarcelona.org/asistencia/pruebas-y-procedimientos/inmunoterapia/que-es-la-terapia-cart" target="_blank">clinicbarcelona.org</a>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-num">3</div>
+          <div class="ref-body">
+            <span class="authors">Pascal Capdevila M, Navarro Velázquez S.</span>
+            Antes y durante la administración de CART. Clínic Barcelona [Internet]. Barcelona: PortalClínic; 2023 [citado 30 de marzo de 2026].
+            <br><a href="https://www.clinicbarcelona.org/asistencia/pruebas-y-procedimientos/inmunoterapia/antes-y-durante-la-administracion-de-cart" target="_blank">clinicbarcelona.org</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MIELOMA MÚLTIPLE -->
+    <div id="mm">
+      <h3 class="section-h2">Mieloma Múltiple</h3>
+      <div class="ref-list">
+
+        <div class="ref-card">
+          <div class="ref-num">4</div>
+          <div class="ref-body">
+            <span class="authors">American Cancer Society.</span>
+            ¿Qué es el mieloma múltiple? American Cancer Society [Internet]. 2018 [citado 30 de marzo de 2026].
+            <br><a href="https://www.cancer.org/es/cancer/tipos/mieloma-multiple/acerca/que-es-mieloma-multiple.html" target="_blank">cancer.org</a>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-num">5</div>
+          <div class="ref-body">
+            <span class="authors">González de la Calle V.</span>
+            Mieloma múltiple: Epidemiología. Asociación Española Contra el Cáncer [Internet]. 2024 [citado 24 de marzo de 2026].
+            <br><a href="https://www.contraelcancer.es/es/todo-sobre-cancer/tipos-cancer/mieloma-multiple/epidemiolog%C3%ADa" target="_blank">contraelcancer.es</a>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-num">6</div>
+          <div class="ref-body">
+            <span class="authors">Kaseb H, Annamaraju P, Babiker HM.</span>
+            Monoclonal Gammopathy of Undetermined Significance. En: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026 [citado 23 de marzo de 2026].
+            <br><a href="http://www.ncbi.nlm.nih.gov/books/NBK507880/" target="_blank">ncbi.nlm.nih.gov/books/NBK507880</a>
+            <br><span class="doi">PubMed PMID: 29939657</span>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-num">7</div>
+          <div class="ref-body">
+            <span class="authors">Albagoush SA, Shumway C, Azevedo AM.</span>
+            Multiple Myeloma. En: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026 [citado 23 de marzo de 2026].
+            <br><a href="http://www.ncbi.nlm.nih.gov/books/NBK534764/" target="_blank">ncbi.nlm.nih.gov/books/NBK534764</a>
+            <br><span class="doi">PubMed PMID: 30521185</span>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-num">8</div>
+          <div class="ref-body">
+            <span class="authors">Mafra A, Laversanne M, Marcos-Gragera R, Chaves HVS, Mcshane C, Bray F, et al.</span>
+            The global multiple myeloma incidence and mortality burden in 2022 and predictions for 2045.
+            <span class="journal">JNCI J Natl Cancer Inst.</span> 1 de mayo de 2025;117(5):907-14.
+            <br><span class="doi">doi:10.1093/jnci/djae321</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTADOS ── -->
+  <section id="resultados" class="section-block">
+    <h2 class="section-h1">
+      <span class="icon">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd"/></svg>
+      </span>
+      Resultados y Discusión
+    </h2>
+
+    <!-- BB2121 -->
+    <div id="bb2121" class="group-card">
+      <div class="group-header">
+        <h3>BB2121 · Ide-cel / Abecma</h3>
+        <span class="badge pill-bcma">Anti-BCMA</span>
+        <span class="badge">Aprobado EMA</span>
+      </div>
+      <div class="group-body">
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">11</div>
+            <div class="ref-body">
+              Abecma | European Medicines Agency (EMA) [Internet]. 2021 [citado 30 de marzo de 2026].
+              <br><a href="https://www.ema.europa.eu/en/medicines/human/EPAR/abecma" target="_blank">ema.europa.eu</a>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">12</div>
+            <div class="ref-body">
+              <span class="authors">Raje N, Berdeja J, Lin Y, Siegel D, Jagannath S, Madduri D, et al.</span>
+              Anti-BCMA CAR T-Cell Therapy bb2121 in Relapsed or Refractory Multiple Myeloma. <span class="journal">N Engl J Med.</span> 2 de mayo de 2019;380(18):1726-37.
+              <br><span class="doi">doi:10.1056/NEJMoa1817226</span>
+              <br><small style="color:var(--muted)">Fase I · CRB-401</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">13</div>
+            <div class="ref-body">
+              <span class="authors">Munshi NC, Anderson LD, Shah N, Madduri D, Berdeja J, Lonial S, et al.</span>
+              Idecabtagene Vicleucel in Relapsed and Refractory Multiple Myeloma. <span class="journal">N Engl J Med.</span> 24 de febrero de 2021;384(8):705-16.
+              <br><span class="doi">doi:10.1056/NEJMoa2024850</span>
+              <br><small style="color:var(--muted)">Fase II · KarMMa</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- BB21217 -->
+    <div id="bb21217" class="group-card">
+      <div class="group-header">
+        <h3>BB21217</h3>
+        <span class="badge pill-bcma">Anti-BCMA</span>
+        <span class="badge">Memory-like</span>
+      </div>
+      <div class="group-body">
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">14</div>
+            <div class="ref-body">
+              <span class="authors">Raje NS, Shah N, Jagannath S, Kaufman JL, Siegel DS, Munshi NC, et al.</span>
+              Updated Clinical and Correlative Results from the Phase I CRB-402 Study of the BCMA-Targeted CAR T Cell Therapy bb21217 in Patients with Relapsed and Refractory Multiple Myeloma. <span class="journal">Blood.</span> 5 de noviembre de 2021;138(Supplement 1):548.
+              <br><span class="doi">doi:10.1182/blood-2021-146518</span>
+              <br><small style="color:var(--muted)">Fase I · CRB-402</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- LCAR-B38M -->
+    <div id="lcar" class="group-card">
+      <div class="group-header">
+        <h3>LCAR-B38M</h3>
+        <span class="badge pill-bcma">Anti-BCMA</span>
+        <span class="badge">Biespecífica (VHH1+VHH2)</span>
+      </div>
+      <div class="group-body">
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">15</div>
+            <div class="ref-body">
+              <span class="authors">Sheykhhasan M, Ahmadieh-Yazdi A, Vicidomini R, Poondla N, Tanzadehpanah H, Dirbaziyan A, et al.</span>
+              CAR T therapies in multiple myeloma: unleashing the future. <span class="journal">Cancer Gene Ther.</span> mayo de 2024;31(5):667-86.
+              <br><span class="doi">doi:10.1038/s41417-024-00750-2</span>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">16</div>
+            <div class="ref-body">
+              <span class="authors">Zhao WH, Wang BY, Chen LJ, Fu WJ, Xu J, Liu J, et al.</span>
+              Four-year follow-up of LCAR-B38M in relapsed or refractory multiple myeloma: a phase 1, single-arm, open-label, multicenter study in China (LEGEND-2). <span class="journal">J Hematol Oncol.</span> 6 de julio de 2022;15(1):86.
+              <br><span class="doi">doi:10.1186/s13045-022-01301-8</span>
+              <br><small style="color:var(--muted)">Fase I · LEGEND-2</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- P-BCMA-101 -->
+    <div id="pbcma" class="group-card">
+      <div class="group-header">
+        <h3>P-BCMA-101</h3>
+        <span class="badge pill-bcma">Anti-BCMA</span>
+        <span class="badge">Cetirina · Menor toxicidad</span>
+      </div>
+      <div class="group-body">
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">17</div>
+            <div class="ref-body">
+              <span class="authors">Costello CL, Gregory TK, Ali SA, Berdeja JG, Patel KK, Shah ND, et al.</span>
+              Phase 2 Study of the Response and Safety of P-Bcma-101 CAR-T Cells in Patients with Relapsed/Refractory (r/r) Multiple Myeloma (MM) (PRIME). <span class="journal">Blood.</span> 13 de noviembre de 2019;134(Supplement_1):3184.
+              <br><span class="doi">doi:10.1182/blood-2019-129562</span>
+              <br><small style="color:var(--muted)">Fase I/II · PRIME (resumen 2019)</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">18</div>
+            <div class="ref-body">
+              <span class="authors">Gregory T, Cohen AD, Costello CL, Ali SA, Berdeja JG, Ostertag EM, et al.</span>
+              Efficacy and Safety of P-Bcma-101 CAR-T Cells in Patients with Relapsed/Refractory (r/r) Multiple Myeloma (MM). <span class="journal">Blood.</span> 29 de noviembre de 2018;132(Supplement 1):1012.
+              <br><span class="doi">doi:10.1182/blood-2018-99-111419</span>
+              <br><small style="color:var(--muted)">Fase I</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">19</div>
+            <div class="ref-body">
+              <span class="authors">Costello CL, Cohen AD, Patel KK, Ali SS, Berdeja JG, Shah N, et al.</span>
+              Phase 1/2 Study of the Safety and Response of P-BCMA-101 CAR-T Cells in Patients with Relapsed/Refractory (r/r) Multiple Myeloma (MM) (PRIME) with Novel Therapeutic Strategies. <span class="journal">Blood.</span> 5 de noviembre de 2020;136(Supplement 1):29-30.
+              <br><span class="doi">doi:10.1182/blood-2020-142695</span>
+              <br><small style="color:var(--muted)">Fase I/II · PRIME</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">20</div>
+            <div class="ref-body">
+              <span class="authors">Kumar AD, Chari A, Gupta S, Rohr J, Belani R, Madison B, et al.</span>
+              Late Polyclonal P-BCMA-101 CAR-T Cell Re-Expansion and Rapid Complete Response in a Patient with Relapsed Multiple Myeloma Treated with One Cycle of Talquetamab, More Than 3 Years after CAR-T Infusion. <span class="journal">Blood.</span> 5 de noviembre de 2024;144(Supplement 1):2083.
+              <br><span class="doi">doi:10.1182/blood-2024-211578</span>
+              <br><small style="color:var(--muted)">Caso clínico destacado · PRIME</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MCARH171 -->
+    <div id="mcarh" class="group-card">
+      <div class="group-header">
+        <h3>MCARH171</h3>
+        <span class="badge pill-bcma">Anti-BCMA</span>
+        <span class="badge">Interruptor celular (huEGFRt)</span>
+      </div>
+      <div class="group-body">
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.8rem;">
+          Referencias relacionadas con la estructura del interruptor celular y la fase clínica:
+        </p>
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">21</div>
+            <div class="ref-body">
+              <span class="authors">Mailankody S, Ghosh A, Staehr M, Purdon TJ, Roshal M, Halton E, et al.</span>
+              Clinical Responses and Pharmacokinetics of MCARH171, a Human-Derived Bcma Targeted CAR T Cell Therapy in Relapsed/Refractory Multiple Myeloma: Final Results of a Phase I Clinical Trial. <span class="journal">Blood.</span> 29 de noviembre de 2018;132(Supplement 1):959.
+              <br><span class="doi">doi:10.1182/blood-2018-99-119717</span>
+              <br><small style="color:var(--muted)">Fase I</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">22</div>
+            <div class="ref-body">
+              <span class="authors">Wang X, Chang WC, Wong CW, Colcher D, Sherman M, Ostberg JR, et al.</span>
+              A transgene-encoded cell surface polypeptide for selection, in vivo tracking, and ablation of engineered cells. <span class="journal">Blood.</span> 4 de agosto de 2011;118(5):1255-63.
+              <br><span class="doi">doi:10.1182/blood-2011-02-337360</span>
+              <br><small style="color:var(--muted)">Fundamento de huEGFRt</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">23</div>
+            <div class="ref-body">
+              <span class="authors">Smith EL, Staehr M, Masakayan R, Tatake IJ, Purdon TJ, Wang X, et al.</span>
+              Development and Evaluation of an Optimal Human Single-Chain Variable Fragment-Derived BCMA-Targeted CAR T Cell Vector. <span class="journal">Mol Ther.</span> 6 de junio de 2018;26(6):1447-56.
+              <br><span class="doi">doi:10.1016/j.ymthe.2018.03.016 · PubMed PMID: 29678657</span>
+              <br><small style="color:var(--muted)">Diseño vectorial de MCARH171</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CTL019 -->
+    <div id="ctl019" class="group-card">
+      <div class="group-header">
+        <h3>CTL019</h3>
+        <span class="badge" style="background:rgba(2,132,199,0.25);color:#e0f2fe">Anti-CD19</span>
+        <span class="badge">Adyuvante + ASCT</span>
+      </div>
+      <div class="group-body">
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">9</div>
+            <div class="ref-body">
+              <span class="authors">Carpenter RO, Evbuomwan MO, Pittaluga S, Rose JJ, Raffeld M, Yang S, et al.</span>
+              B-cell Maturation Antigen Is a Promising Target for Adoptive T-cell Therapy of Multiple Myeloma. <span class="journal">Clin Cancer Res.</span> 15 de abril de 2013;19(8):2048-60.
+              <br><span class="doi">doi:10.1158/1078-0432.CCR-12-2422</span>
+              <br><small style="color:var(--muted)">Fundamento de la diana BCMA/CD19</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">10</div>
+            <div class="ref-body">
+              CD34. En: Wikipedia, la enciclopedia libre [Internet]. 2025 [citado 2 de abril de 2026].
+              <br><a href="https://es.wikipedia.org/w/index.php?title=CD34&oldid=170344903" target="_blank">es.wikipedia.org</a>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">24</div>
+            <div class="ref-body">
+              <span class="authors">Beckman Coulter.</span>
+              Antígeno CD19. Beckman Coulter [Internet] [citado 7 de mayo de 2026].
+              <br><a href="https://www.beckman.es/reagents/coulter-flow-cytometry/antibodies-and-kits/single-color-antibodies/cd19" target="_blank">beckman.es</a>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">25</div>
+            <div class="ref-body">
+              <span class="authors">Garfall AL, Stadtmauer EA, Hwang WT, Lacey SF, Melenhorst JJ, Krevvata M, et al.</span>
+              Anti-CD19 CAR T cells with high-dose melphalan and autologous stem cell transplantation for refractory multiple myeloma. <span class="journal">JCI Insight.</span> 19 de febrero de 2019;3(8).
+              <br><span class="doi">doi:10.1172/jci.insight.120505</span>
+              <br><small style="color:var(--muted)">Fase I · CTL019 + melfalán + ASCT</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TERAPIAS DUALES -->
+    <div id="dual" class="group-card">
+      <div class="group-header">
+        <h3>Terapias Duales BCMA + CD19</h3>
+        <span class="badge" style="background:rgba(99,102,241,0.3);color:#e0e7ff">Dual</span>
+        <span class="badge">Fase I &amp; Fase II</span>
+      </div>
+      <div class="group-body">
+        <div class="ref-list">
+
+          <div class="ref-card">
+            <div class="ref-num">26</div>
+            <div class="ref-body">
+              <span class="authors">Yan L, Qu S, Shang J, Shi X, Kang L, Xu N, et al.</span>
+              Sequential CD19 and BCMA-specific CAR T-cell treatment elicits sustained remission of relapsed and/or refractory myeloma. <span class="journal">Cancer Med.</span> 2021;10(2):563-74.
+              <br><span class="doi">doi:10.1002/cam4.3624</span>
+              <br><small style="color:var(--muted)">Estudio 1 · Fase I · Terapia dual secuencial</small>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div class="ref-num">27</div>
+            <div class="ref-body">
+              <span class="authors">Yan Z, Cao J, Cheng H, Qiao J, Zhang H, Wang Y, et al.</span>
+              A combination of humanised anti-CD19 and anti-BCMA CAR T cells in patients with relapsed or refractory multiple myeloma: a single-arm, phase 2 trial. <span class="journal">Lancet Haematol.</span> 1 de octubre de 2019;6(10):e521-9.
+              <br><span class="doi">doi:10.1016/S2352-3026(19)30115-2 · PubMed PMID: 31378662</span>
+              <br><small style="color:var(--muted)">Estudio 2 · Fase II · Anti-CD19 humanizado + anti-BCMA murino</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Terapia Celular CAR-T: Limitaciones y estrategias futuras &nbsp;·&nbsp; <span>Iñigo Senra Ponte</span> &nbsp;·&nbsp; Facultad de Farmacia, Universidad Complutense de Madrid &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top:0.4rem">Tutor: María Soledad Fernández Alonso &nbsp;·&nbsp; 27 referencias bibliográficas</p>
+</footer>
+
+</body>
+</html>
